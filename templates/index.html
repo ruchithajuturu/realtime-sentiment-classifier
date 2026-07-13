@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Real-Time Sentiment Analyzer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 60px auto;
+            background: #f5f6fa;
+            color: #2f3640;
+        }
+        h1 { text-align: center; }
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+            background: #273c75;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 18px;
+            text-align: center;
+        }
+        .Positive { background: #dff9fb; color: #218c74; }
+        .Negative { background: #ffe0e0; color: #c0392b; }
+        .Neutral  { background: #f1f2f6; color: #576574; }
+    </style>
+</head>
+<body>
+    <h1>🧠 Real-Time Sentiment Analyzer</h1>
+    <form method="POST">
+        <textarea name="text" placeholder="Type a sentence...">{{ user_text }}</textarea><br>
+        <button type="submit">Analyze Sentiment</button>
+    </form>
+
+    {% if result %}
+    <div class="result {{ result.sentiment }}">
+        Sentiment: <strong>{{ result.sentiment }}</strong> ({{ result.confidence }}% confidence)
+    </div>
+    {% endif %}
+</body>
+</html>
